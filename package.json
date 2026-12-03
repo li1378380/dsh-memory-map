@@ -1,7 +1,7 @@
 {
   "name": "dsh-memory-map",
   "version": "0.1.0",
-  "description": "记忆库地图：扫描 ~/.memory 的页面与日志，统计类型/热度/冷页面，并生成单文件 HTML 看板。只读。",
+  "description": "记忆库体检：扫一遍 ~/.memory，告诉你攒了多少页、都是什么类型、哪些页很久没翻开，还能生成一张双击就能看的网页看板。只读，不动一个文件。",
   "license": "MIT",
   "type": "module",
   "main": "./lib/index.mjs",
@@ -11,7 +11,9 @@
   "files": [
     "lib",
     "cordis.patch.yml",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "homepage": "https://github.com/li1378380/dsh-memory-map#readme",
   "repository": {
@@ -31,7 +33,8 @@
     }
   },
   "scripts": {
-    "test": "node scripts/test.mjs"
+    "test": "node scripts/test.mjs",
+    "selfcheck": "node scripts/selfcheck.mjs"
   },
   "engines": {
     "node": "^22.19 || >=24",

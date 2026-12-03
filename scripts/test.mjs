@@ -59,7 +59,7 @@ check("页面数=2（跳过 SOUL/index/log/raw）", scan.pages === 2, scan.pages
 check("日志 2 条", scan.logEntries === 2, scan.logEntries);
 check("类型统计", scan.byType.user === 1 && scan.byType.project === 1, scan.byType);
 check("salience 分布", scan.bySalience[1] === 1 && scan.bySalience[2] === 1, scan.bySalience);
-check("冷页面：旧项目", scan.cold.length === 1 && scan.cold[0].path.includes("old.md"), scan.cold);
+check("休眠页：旧项目", scan.dormant.length === 1 && scan.dormant[0].path.includes("old.md"), scan.dormant);
 
 const html = core.renderHtml(scan);
 check("HTML 含标题", html.includes("记忆库地图"), html.length);
