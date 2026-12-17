@@ -1,6 +1,6 @@
 # dsh-memory-map
 
-给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用的**记忆库体检**：扫描 `~/.memory` 的页面与日志，统计类型、热度（salience）、休眠页（超过 90 天没翻开），并生成一张单文件 HTML 看板。只读。
+给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用的**记忆库体检**：扫描 `~/.memory` 的页面与日志，统计类型、热度（salience）、休眠页（超过 90 天没翻开），并生成一张单文件 HTML 看板。只读（出错时只往 `~/.memory/memory-map-error.log` 记一行本地日志）。
 
 ## 先说人话
 
@@ -91,6 +91,7 @@ dsh plugin --profile <profile> add link:/path/to/dsh-memory-map
 ## 安全说明
 
 - **只读**：不改、不删、不移动任何记忆文件
+- **本地错误日志**：运行出错时只往 `~/.memory/memory-map-error.log` 追加时间与堆栈，不联网、不上传；写不进去也不影响主流程
 - **不联网**：全部在本地完成，不上传任何内容
 - **零依赖**：只用 Node 内置模块
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 - 2026-12-17
+
+- 新增本地错误日志：工具执行或插件加载抛异常时，把时间、位置和堆栈追加到 `~/.memory/memory-map-error.log`（只写本地、不联网；写日志失败不影响主流程）。出问题时可把这段日志贴到 issue。
+- `memory_map` 出错时返回值多带一个 `errorLog` 字段（日志路径；写失败时为 `null`）。
+- 兼容性：`engines.dsh` 与 `peerDependencies["@deepseek-ai/dsh-tools"]` 放宽到 `>=0.2.2-rc.1 <0.4.0-0`，支持 DSH 0.3.x。
+- 测试：新增错误日志用例；README 补充错误日志说明。
+
 ## 0.1.0 - 2026-12-03
 
 - 首个版本：`memory_map` 记忆库体检。

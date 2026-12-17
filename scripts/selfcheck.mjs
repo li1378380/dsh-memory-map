@@ -47,6 +47,7 @@ check("has try/catch", index.includes("try {") && index.includes("catch"));
 const core = readFileSync("lib/core.mjs", "utf8");
 check("scanMemory exported", /export function scanMemory/.test(core));
 check("renderHtml exported", /export function renderHtml/.test(core));
+check("logError exported", /export function logError/.test(core));
 check("HTML 转义函数存在", /const esc = /.test(core));
 check("无「冷页面」残留", !core.includes("冷页面"));
 check("休眠页文案存在", core.includes("休眠"));

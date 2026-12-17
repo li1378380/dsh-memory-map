@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
@@ -67,6 +67,13 @@ check("HTML 含冷页面", html.includes("old.md"), "");
 check("HTML 含日志", html.includes("dsh-file-tools 0.2.2"), "");
 
 check("目录不存在报错", core.scanMemory({ memoryDir: join(tmp, "nope") }).ok === false);
+
+const errDir = join(tmp, "errlog");
+const errFile = core.logError(errDir, "memory_map", new Error("boom-test"));
+check("错误日志路径", typeof errFile === "string" && errFile.endsWith("memory-map-error.log"), errFile);
+check("错误日志文件存在", !!errFile && existsSync(errFile));
+const errText = errFile && existsSync(errFile) ? readFileSync(errFile, "utf8") : "";
+check("错误日志含位置与堆栈", errText.includes("memory_map") && errText.includes("boom-test"));
 
 console.log(`\n${failures === 0 ? "ALL PASS" : `${failures} FAILED`}`);
 rmSync(tmp, { recursive: true, force: true });
